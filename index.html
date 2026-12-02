@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>CyberOps Final Exam Review</title>
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #5c6b80;
+    --line: #d9e0ea;
+    --paper: #f3f6fb;
+    --card: #ffffff;
+    --navy: #10233f;
+    --navy-2: #1b3a63;
+    --teal: #0f6e6e;
+    --ok: #0d7a45;
+    --ok-bg: #e5f6ec;
+    --bad: #b42318;
+    --bad-bg: #fdeceb;
+    --pick: #e8f1fb;
+    --shadow: 0 10px 30px rgba(16, 35, 63, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.45;
+  }
+  button, input { font: inherit; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.top {
+    background: linear-gradient(160deg, var(--navy), var(--navy-2));
+    color: white;
+    padding: 28px 16px 22px;
+  }
+  header.top .wrap { padding-top: 0; padding-bottom: 0; }
+  .eyebrow { letter-spacing: .12em; text-transform: uppercase; font-size: 12px; opacity: .75; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; }
+  .lede { margin: 0; max-width: 62ch; color: #d5e2f2; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+  .action {
+    text-align: left;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .action strong { display: block; font-size: 16px; margin-bottom: 4px; }
+  .action span { color: var(--muted); font-size: 13px; }
+  .action.primary { background: var(--navy); color: white; border-color: var(--navy); }
+  .action.primary span { color: #c9d7ea; }
+  .action:hover { transform: translateY(-1px); }
+  .action:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  h2 { font-size: 18px; margin: 22px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .topic {
+    text-align: left;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .topic b { display: block; }
+  .topic small { color: var(--muted); }
+  .count { float: right; background: #e7eef8; color: var(--navy); border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+  .bar { height: 8px; background: #e6edf5; border-radius: 99px; overflow: hidden; margin: 8px 0 14px; }
+  .bar > div { height: 100%; background: var(--teal); width: 0; }
+  .meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+  .q { font-size: 20px; margin: 8px 0 14px; }
+  .choices { display: grid; gap: 10px; }
+  .choice {
+    text-align: left;
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .choice .letter {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #eef3f9;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .choice.selected { border-color: var(--navy-2); background: var(--pick); }
+  .choice.good { border-color: var(--ok); background: var(--ok-bg); }
+  .choice.bad { border-color: var(--bad); background: var(--bad-bg); }
+  .choice:disabled { cursor: default; }
+  .why { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f7fafc; border: 1px solid var(--line); }
+  .why.good { background: var(--ok-bg); border-color: #b7e4c7; }
+  .why.bad { background: var(--bad-bg); border-color: #f5c2c0; }
+  .why strong { display: block; margin-bottom: 4px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn {
+    border: 0;
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+  }
+  .btn.secondary { background: white; color: var(--navy); border: 1px solid var(--line); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .score {
+    font-size: 56px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin: 0;
+  }
+  .score small { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .review { display: grid; gap: 12px; margin-top: 16px; }
+  .item { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: white; }
+  .item.bad { border-color: #f0c2be; }
+  .item.good { border-color: #c6e6d2; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .tag.bad { color: var(--bad); }
+  .tag.good { color: var(--ok); }
+  .note { color: var(--muted); font-size: 13px; }
+  .sticky {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: rgba(243,246,251,.92);
+    backdrop-filter: blur(8px);
+    padding-top: 10px;
+  }
+  body.in-quiz header.top { display: none; }
+  body.in-quiz .wrap { padding-top: 8px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 26px; }
+    .q { font-size: 18px; }
+    .score { font-size: 44px; }
+  }
+  @media print {
+    header.top, .row, .actions, .no-print { display: none !important; }
+    body { background: white; }
+    .panel, .item { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Cisco CyberOps Associate · personal study</p>
+    <h1>Final exam review</h1>
+    <p class="lede">Multiple choice from your nine course PDFs, modules 1 through 28. Wrong answers show the correct choice and a short explanation. This file works offline in a phone or computer browser.</p>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<script id="bank" type="application/json">[{"t": "1", "q": "A wireless hotspot that poses as a genuine network so an attacker can capture sessions is also called what?", "c": ["An evil twin", "A sinkhole", "A bastion host", "A honeypot"], "a": 0, "w": "The slides call a rogue wireless hotspot an evil twin. Attackers use it to hijack sessions and personal information.", "id": "1-001"}, {"t": "1", "q": "What did the Stuxnet worm do after it spread?", "c": ["It infected USB drives, ran on Windows, and targeted Siemens Step 7 software used with programmable logic controllers", "It only stole email passwords from webmail accounts", "It flooded public DNS servers until the root zone failed", "It encrypted phones and demanded payment in gift cards"], "a": 0, "w": "Stuxnet is the module's example of sophisticated malware aimed at a nation's infrastructure. It moved by USB, infected Windows, and targeted Siemens Step 7 PLCs.", "id": "1-002"}, {"t": "1", "q": "Which threat actor has little or no skill and usually launches attacks with tools or instructions found on the internet?", "c": ["An amateur, also called a script kiddie", "A hacktivist", "A state-sponsored group", "An organized crime syndicate"], "a": 0, "w": "Amateurs are also called script kiddies. Their tools are basic, but the damage can still be serious.", "id": "1-003"}, {"t": "1", "q": "Hacktivists are best described as people who do what?", "c": ["Publicly protest political or social ideas by leaking information and disrupting services, including with DDoS attacks", "Break in only to steal money from bank accounts", "Are paid by a government to steal trade secrets", "Test systems they own and report the bugs"], "a": 0, "w": "Hacktivists protest ideas. Typical actions in the module are posts, leaks, and DDoS attacks against web services.", "id": "1-004"}, {"t": "1", "q": "Which information is personally identifiable information (PII)?", "c": ["Any information that can positively identify a person, such as a name, Social Security number, birth date, or credit card number", "Only a username with no other data attached", "Only the name of a company", "A public product manual"], "a": 0, "w": "PII is any information that can positively identify an individual. Stolen PII is sold and used to open fake financial accounts.", "id": "1-005"}, {"t": "1", "q": "Protected health information (PHI) is described in the course as what?", "c": ["A subset of PII kept in electronic medical records", "Usernames and passwords only", "A company's trade secrets", "The public IP address of a hospital website"], "a": 0, "w": "The medical community keeps electronic medical records that contain PHI. The module treats PHI as a subset of PII.", "id": "1-006"}, {"t": "1", "q": "Personal security information (PSI) includes which of the following?", "c": ["Usernames, passwords, and other security information used to access a service", "A person's height and eye color only", "The street address of a data center", "A firewall's model number"], "a": 0, "w": "PSI is another type of PII. It covers usernames, passwords, and similar secrets used to reach information or services.", "id": "1-007"}, {"t": "1", "q": "Why are many Internet of Things devices an easy target?", "c": ["They often are not updated, and some older devices cannot be patched at all", "They all use one-time passwords that expire every minute", "They refuse any connection until a certificate is installed", "They store no data and have no firmware"], "a": 0, "w": "Many IoT devices never receive current firmware. Older ones were not built to be patched, which gives attackers an opening.", "id": "1-008"}, {"t": "1", "q": "What is the job of a Tier 1 alert analyst in a security operations center?", "c": ["Monitor incoming alerts, confirm that a real incident happened, and pass the ticket to Tier 2 when needed", "Reverse engineer malware and hunt threats that no tool has detected yet", "Manage the SOC budget and be the only contact for the customer", "Write new playbooks and never look at the alert queue"], "a": 0, "w": "Tier 1 verifies alerts and does basic handling. Unresolved tickets go to a Tier 2 incident responder.", "id": "1-009"}, {"t": "1", "q": "A Tier 3 threat hunter is mainly responsible for what?", "c": ["Expert hunting for threats already in the network but not yet detected, plus malware analysis and detection tooling", "Watching the alert queue and closing obvious false alarms", "Ordering laptops for new analysts", "Only answering the main phone line"], "a": 0, "w": "Tier 3 people are experts in network, endpoint, threat intelligence, and malware reverse engineering. They hunt threats that have not been detected yet.", "id": "1-010"}, {"t": "1", "q": "What does a SIEM system do for the SOC?", "c": ["Collect and filter data from security devices, then detect, classify, analyze, and investigate threats", "Replace every firewall in the company", "Only store paper copies of security policies", "Automatically patch every laptop without a playbook"], "a": 0, "w": "SIEM is how the SOC makes sense of logs from firewalls, intrusion detection, and other devices.", "id": "1-011"}, {"t": "1", "q": "What does SOAR add that a SIEM by itself does not emphasize?", "c": ["Threat intelligence plus automated investigation and response workflows based on playbooks", "A replacement for all human analysts", "Physical door locks for the SOC room", "A way to turn off logging"], "a": 0, "w": "SOAR aggregates and correlates alerts like a SIEM, then uses playbooks to automate investigation and response. Playbooks can start from a rule or be started by an analyst.", "id": "1-012"}, {"t": "1", "q": "Dwell time measures what?", "c": ["How long attackers have access to a network before they are detected and that access is stopped", "The average time to identify that a valid incident occurred", "The time needed to stop malware from spreading", "How long a password is allowed to stay unchanged"], "a": 0, "w": "Dwell time is one of the five common SOC metrics. It is the attacker's time on the network before detection and removal of access.", "id": "1-013"}, {"t": "1", "q": "Mean time to respond (MTTR) is the average time to do what?", "c": ["Stop and remediate a security incident", "Notice that a valid incident has occurred", "Stop the incident from causing further damage", "Stop malware from spreading through the network"], "a": 0, "w": "MTTD is time to identify a valid incident. MTTR is time to stop and remediate it. MTTC is time to stop further damage. Time to control is time to stop malware from spreading.", "id": "1-014"}, {"t": "1", "q": "The course says security and availability must be balanced because of what?", "c": ["Security that is too strict can block employees and normal business work", "Availability matters only for home networks", "A SOC should disable the network during business hours", "Stronger security always increases uptime"], "a": 0, "w": "Each organization can tolerate only so much downtime. Security has to protect the business without making the business unable to function.", "id": "1-015"}, {"t": "2", "q": "In Windows, what is the hardware abstraction layer (HAL)?", "c": ["The layer that handles communication between the hardware and the kernel", "The Start menu and desktop wallpaper", "A user-mode game launcher", "The file that stores browser bookmarks"], "a": 0, "w": "Windows uses the HAL so the rest of the system does not talk to hardware directly. The kernel sits above that arrangement.", "id": "2-016"}, {"t": "2", "q": "Which statement about Windows modes is correct?", "c": ["Most programs run in user mode, while kernel mode lets operating system code access hardware directly", "Every user program runs in kernel mode", "Kernel mode cannot touch hardware", "User mode and kernel mode are the same thing"], "a": 0, "w": "User mode is where ordinary programs run. Kernel mode is the privileged mode used by the operating system.", "id": "2-017"}, {"t": "2", "q": "How large is the virtual address space for a process in 32-bit Windows, according to the module?", "c": ["Up to 4 gigabytes", "Up to 8 terabytes", "Up to 640 kilobytes", "Exactly 1 megabyte"], "a": 0, "w": "A 32-bit Windows process can address up to 4 GB. A 64-bit process can address up to 8 TB.", "id": "2-018"}, {"t": "2", "q": "How is the Windows registry organized from the top down?", "c": ["Hives, then keys, then subkeys", "Files, then folders, then partitions only", "Packets, then frames, then bits", "Users, then passwords, then hashes"], "a": 0, "w": "The registry is a hierarchical database. The highest level is a hive, then keys, then subkeys.", "id": "2-019"}, {"t": "2", "q": "Which hive holds system-related configuration information?", "c": ["HKEY_LOCAL_MACHINE (HKLM)", "HKEY_CURRENT_USER (HKCU)", "HKEY_CURRENT_CONFIG (HKCC) only for the logged-in user's wallpaper", "HKEY_USERS (HKU) only for one logged-in person"], "a": 0, "w": "HKLM holds system-related information. HKCU is the logged-in user, HKU is all user accounts, HKCR is file associations and classes, and HKCC is the current hardware profile.", "id": "2-020"}, {"t": "2", "q": "Why does the module say you should not use the Administrator account for ordinary logons?", "c": ["An account with administrative privileges is a security risk for everyday work", "The Administrator account cannot run Event Viewer", "Windows deletes the profile after each logon", "Administrative accounts cannot join a domain"], "a": 0, "w": "For security, do not log on with Administrator or another account that has administrative privileges unless you need those rights.", "id": "2-021"}, {"t": "2", "q": "Which tool manages local users and groups on Windows?", "c": ["lusrmgr.msc", "regedit.exe only for email", "ping.exe", "tracert.exe"], "a": 0, "w": "Local users and groups are managed with the lusrmgr.msc console. Groups make it easier to give many users the same rights.", "id": "2-022"}, {"t": "2", "q": "When a user is in several groups and permissions overlap, which permission wins?", "c": ["An explicit deny overrides the other permissions", "The oldest group always wins", "Write always beats deny", "Permissions are ignored if the user is in two groups"], "a": 0, "w": "A user can be in multiple groups. If rights overlap, an explicit deny overrides the allow permissions.", "id": "2-023"}, {"t": "2", "q": "Windows Management Instrumentation (WMI) is used to do what?", "c": ["Manage remote computers", "Replace the MAC address of a switch", "Encrypt email with a public key", "Assign public IPv6 addresses only"], "a": 0, "w": "WMI is the Windows management technology the module describes for managing computers remotely.", "id": "2-024"}, {"t": "2", "q": "What does the Windows netstat command show?", "c": ["Open communication ports, and it can also show the processes tied to those ports", "Only the default gateway", "The five registry hives", "Linux file permissions"], "a": 0, "w": "netstat lists open ports on the computer and can associate them with the software processes using them.", "id": "2-025"}, {"t": "2", "q": "Which protocol does Windows use to share files and other resources on remote hosts?", "c": ["Server Message Block (SMB)", "ICMP", "ARP", "NTP"], "a": 0, "w": "SMB is the file-sharing protocol named in the Windows module for network resources such as files on remote hosts.", "id": "2-026"}, {"t": "2", "q": "On a Debian or Ubuntu system, where are authentication events stored?", "c": ["/var/log/auth.log", "/var/log/secure", "/var/log/boot.log", "/etc/passwd"], "a": 0, "w": "Debian and Ubuntu store authentication and authorization events in /var/log/auth.log. Red Hat and CentOS use /var/log/secure for sudo, SSH, and related errors.", "id": "2-027"}, {"t": "2", "q": "A Linux daemon is what?", "c": ["A background process that runs without user interaction", "The only user who can delete the kernel", "A graphical window manager", "A hardware interrupt"], "a": 0, "w": "Daemons are background services. Several Linux logs record what those services do.", "id": "2-028"}, {"t": "2", "q": "In the permission string -rwxrw-r--, what can users who are not the owner and not in the group do?", "c": ["Read the file only", "Read, write, and execute", "Write and execute", "Nothing at all"], "a": 0, "w": "The leading dash means it is a file. The three sets are owner (rwx), group (rw-), and everyone else (r--).", "id": "2-029"}, {"t": "2", "q": "Which octal value means read, write, and execute?", "c": ["7", "4", "2", "1"], "a": 0, "w": "Read is 4, write is 2, and execute is 1. Together they are 7 (rwx). Read and write without execute is 6.", "id": "2-030"}, {"t": "2", "q": "Who can override Linux file permissions?", "c": ["The root user", "Any member of the staff group", "The person who last read the file", "Nobody, including root"], "a": 0, "w": "The module says file permissions cannot be broken by a normal user. Only root can override them.", "id": "2-031"}, {"t": "2", "q": "What does the ln command create?", "c": ["A hard link, which is another name pointing at the same file data", "A new user account", "An encrypted volume", "A firewall rule"], "a": 0, "w": "A hard link points at the same location as the original file. Change one and the other changes too. A symbolic link is a shortcut-style reference.", "id": "2-032"}, {"t": "3", "q": "The OSI model has how many layers, and the TCP/IP model in this course has how many?", "c": ["OSI has 7 layers and TCP/IP has 4", "Both have 7", "OSI has 4 and TCP/IP has 7", "Both have 5"], "a": 0, "w": "OSI layers are often cited by number. In this course the TCP/IP model has Application, Transport, Internet, and Network Access.", "id": "3-033"}, {"t": "3", "q": "Which OSI layer describes exchanging frames between devices on a common medium?", "c": ["Layer 2, Data Link", "Layer 3, Network", "Layer 4, Transport", "Layer 7, Application"], "a": 0, "w": "Data Link is Layer 2 and works with frames. Network is Layer 3. Transport is Layer 4. Application is Layer 7.", "id": "3-034"}, {"t": "3", "q": "In the TCP/IP model used in the course, which layer chooses the best path through the network?", "c": ["Internet", "Application", "Transport", "Network Access"], "a": 0, "w": "The Internet layer determines the best path. Transport supports communication between devices, and Network Access controls hardware and media.", "id": "3-035"}, {"t": "3", "q": "What is a protocol data unit (PDU) at the transport layer called?", "c": ["A segment", "A packet", "A frame", "Bits"], "a": 0, "w": "Transport PDUs are segments, network PDUs are packets, data-link PDUs are frames, and the physical layer uses bits.", "id": "3-036"}, {"t": "3", "q": "Dividing a stream of data into smaller units, and interleaving many conversations on the network, are called what?", "c": ["Segmentation and multiplexing", "Encryption and hashing", "NAT and PAT", "Authentication and accounting"], "a": 0, "w": "Segmentation breaks data into smaller units. Multiplexing is the gain that lets many conversations share the network at the same time.", "id": "3-037"}, {"t": "3", "q": "What is de-encapsulation?", "c": ["The receiving device removing one or more protocol headers", "Adding a new header at every layer as data is sent", "Translating a private address to a public address", "Blocking a switch port with STP"], "a": 0, "w": "Encapsulation adds information on the way down the stack. De-encapsulation removes those headers on the receiving device.", "id": "3-038"}, {"t": "3", "q": "How long are IPv4 and IPv6 addresses?", "c": ["IPv4 is 32 bits and IPv6 is 128 bits", "Both are 32 bits", "IPv4 is 128 bits and IPv6 is 32 bits", "IPv4 is 48 bits and IPv6 is 64 bits"], "a": 0, "w": "IPv4 is a 32-bit hierarchical address. IPv6 is a 128-bit hierarchical address. The IPv6 prefix length can range from 0 to 128.", "id": "3-039"}, {"t": "3", "q": "Which block is a private IPv4 address range?", "c": ["172.16.0.0 through 172.31.255.255", "172.0.0.0 through 172.15.255.255", "11.0.0.0 through 11.255.255.255", "192.0.2.0 through 192.0.2.255 only"], "a": 0, "w": "The private ranges in the module are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255), and 192.168.0.0/16.", "id": "3-040"}, {"t": "3", "q": "Class C addresses were designed for what size of network?", "c": ["Small networks with a maximum of 254 hosts", "Networks with more than 16 million hosts", "Only multicast groups", "Experimental research and nothing else"], "a": 0, "w": "Class A supports very large networks (more than 16 million hosts). Class B supports up to about 65,000 hosts. Class C supports small networks with at most 254 hosts.", "id": "3-041"}, {"t": "3", "q": "What does ANDing an IPv4 address with its subnet mask identify?", "c": ["The network portion and the host portion", "The MAC address of the default gateway", "The TCP sequence number", "The DNS server name"], "a": 0, "w": "ANDing is the process used to separate the network bits from the host bits. The prefix length is the count of 1 bits in the mask, written in slash notation.", "id": "3-042"}, {"t": "3", "q": "The default gateway is which device?", "c": ["The router connected to the local network segment", "The switch port that blocks loops", "The DNS root server", "The host with the lowest IP address"], "a": 0, "w": "Hosts send traffic for other networks to the local router, which the course calls the default gateway. route print or netstat -r shows the Windows routing table.", "id": "3-043"}, {"t": "3", "q": "Ping tests connectivity with which messages?", "c": ["ICMP echo request and ICMP echo reply", "TCP SYN and TCP FIN only", "DHCP Discover and DHCP Offer", "ARP request and a DNS query"], "a": 0, "w": "Ping works for IPv4 and IPv6. A useful order of tests is the local loopback, then the default gateway, then a remote host.", "id": "3-044"}, {"t": "3", "q": "What address do you ping to test the local IPv4 TCP/IP stack?", "c": ["127.0.0.1", "0.0.0.0", "255.255.255.255", "192.0.2.1"], "a": 0, "w": "127.0.0.1 is the IPv4 loopback. The IPv6 loopback is ::1. A reply means the host can reach its own IP stack.", "id": "3-045"}, {"t": "3", "q": "Traceroute builds a list of hops by using what?", "c": ["The IPv4 TTL or IPv6 Hop Limit field, plus ICMP Time Exceeded messages", "Only ARP broadcasts", "SMTP status codes", "The Ethernet FCS field"], "a": 0, "w": "Traceroute (tracert on Windows) raises the hop limit until the destination answers. Routers that expire the limit send ICMP Time Exceeded.", "id": "3-046"}, {"t": "3", "q": "What does ARP do on an IPv4 network?", "c": ["Maps an IPv4 address to a Layer 2 MAC address and keeps a table of those mappings", "Assigns the default gateway automatically", "Encrypts the packet payload", "Chooses the best route across the internet"], "a": 0, "w": "IP identifies the original source and final destination. MAC addresses deliver the frame from one NIC to another on the same network. ARP connects those two addresses. IPv6 uses ICMPv6 Neighbor Discovery instead.", "id": "3-047"}, {"t": "3", "q": "How can an attacker use ARP spoofing?", "c": ["By answering an ARP request for someone else's IPv4 address, such as the default gateway", "By encrypting the DNS zone", "By disabling STP on every router", "By issuing a public certificate"], "a": 0, "w": "An ARP request is a broadcast, so every local device processes it. A forged reply poisons ARP caches and can put the attacker in the middle.", "id": "3-048"}, {"t": "3", "q": "Which statement compares TCP and UDP correctly?", "c": ["TCP is stateful and reliable and is used for email and the web; UDP is stateless and fast and is used for VoIP and DNS", "UDP resends lost data and TCP never does", "Both protocols number applications with MAC addresses", "TCP is used for DNS queries and UDP is required for web pages"], "a": 0, "w": "TCP acknowledges data, resends what is lost, and keeps order. UDP has low overhead, does not resend lost data, and delivers data as it arrives.", "id": "3-049"}, {"t": "3", "q": "What is the order of the TCP three-way handshake?", "c": ["SYN, then SYN/ACK, then ACK", "ACK, then FIN, then SYN", "SYN, then FIN, then RST", "DHCP Discover, Offer, Request"], "a": 0, "w": "The client sends SYN. The server replies with SYN and ACK. The client sends ACK. This checks that the destination is up and that the requested service is listening.", "id": "3-050"}, {"t": "3", "q": "Which set lists the six TCP control flags named in the module?", "c": ["URG, ACK, PSH, RST, SYN, and FIN", "GET, POST, PUT, DELETE, OPTIONS, and CONNECT", "SYN, DNS, ARP, ICMP, UDP, and IP", "READ, WRITE, EXECUTE, ROOT, SUDO, and LINK"], "a": 0, "w": "Those six flags identify the job of a TCP message. HTTP methods are a different list: GET, POST, PUT, DELETE, OPTIONS, and CONNECT.", "id": "3-051"}, {"t": "3", "q": "Selective acknowledgment (SACK) and flow control are used by TCP to do what?", "c": ["SACK is negotiated during the handshake so the receiver can report which segments arrived, and flow control adjusts how fast data is sent", "Both features turn TCP into UDP", "SACK encrypts the segment and flow control assigns IP addresses", "They replace the need for port numbers"], "a": 0, "w": "SACK lets the sender retransmit only the missing pieces. Flow control keeps the sender from overwhelming the receiver.", "id": "3-052"}, {"t": "3", "q": "What is the normal order of a successful DHCPv4 exchange?", "c": ["DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK", "DHCPACK, DHCPNAK, DHCPDISCOVER, DHCPOFFER", "SYN, SYN/ACK, ACK, FIN", "DNS query, DNS reply, HTTP GET, HTTP 200"], "a": 0, "w": "The client discovers a server, the server offers an address, the client requests that address, and the server acknowledges it. DHCPNAK is the negative reply.", "id": "3-053"}, {"t": "3", "q": "Port Address Translation (PAT), also called NAT overload, does what?", "c": ["Maps many private IPv4 addresses to one public IPv4 address, or to a few public addresses", "Gives every internal host its own public address with no port change", "Translates MAC addresses to IPv6", "Blocks all outbound traffic"], "a": 0, "w": "NAT translates private addresses to public addresses at the edge of a stub network. PAT overloads one public address by using different port numbers.", "id": "3-054"}, {"t": "3", "q": "Which port and protocol pair is correct for this course?", "c": ["DNS queries use UDP port 53, HTTP uses TCP port 80, and SMTP uses port 25", "HTTP uses UDP port 53 and DNS uses TCP port 80", "SMTP uses UDP port 69 and TFTP uses TCP port 25", "FTP uses TCP port 80 and HTTP uses TCP port 21"], "a": 0, "w": "The modules specifically pair DNS with UDP 53, web service with TCP 80, email submission/SMTP with port 25, FTP with port 21, TFTP with UDP 69, and POP3 with TCP 110.", "id": "3-055"}, {"t": "3", "q": "An HTTP status code in the 400 range means what?", "c": ["A client error", "Success", "A redirect", "A server error"], "a": 0, "w": "The course groups status codes as 1xx, 2xx, 3xx, 4xx, and 5xx. 4xx is a client-side error and 5xx is a server-side error.", "id": "3-056"}, {"t": "4", "q": "A switch makes forwarding decisions using what, and what problem does STP prevent?", "c": ["Ethernet MAC addresses; STP keeps a loop-free Layer 2 path by blocking redundant links", "IP addresses only; STP encrypts every frame", "DNS names; STP assigns DHCP leases", "TCP ports; STP replaces the default gateway"], "a": 0, "w": "Each switch port is its own collision domain. Switches forward frames by MAC address. Spanning Tree Protocol blocks extra Layer 2 paths that would loop.", "id": "4-057"}, {"t": "4", "q": "Routers are which layer, and what two services do they provide?", "c": ["Layer 3; path determination and packet forwarding", "Layer 1; collision detection and beaconing", "Layer 7; file sharing and email", "Layer 2; only MAC learning"], "a": 0, "w": "Routers forward packets between networks. The two services named in the module are path determination and packet forwarding.", "id": "4-058"}, {"t": "4", "q": "Wireless LANs in this course use which method to decide when to send, and which three steps join an access point?", "c": ["CSMA/CA; discover the AP, authenticate, then associate", "CSMA/CD; encrypt, tunnel, then NAT", "STP; discover, elect a root, then block", "ARP; request, reply, then poison"], "a": 0, "w": "802.11 WLANs use carrier sense multiple access with collision avoidance. A client discovers an AP, authenticates, and then associates.", "id": "4-059"}, {"t": "4", "q": "What is the difference between a physical topology and a logical topology?", "c": ["Physical topology shows how devices are cabled; logical topology is the protocols and standards they use to communicate", "They are two names for the same wiring diagram", "Logical topology is only the building floor plan", "Physical topology lists usernames and passwords"], "a": 0, "w": "A drawing of cables and ports is physical. The rules devices use to talk, such as Ethernet or IP, describe the logical topology.", "id": "4-060"}, {"t": "4", "q": "The campus wired LAN design in the module uses which hierarchical layers?", "c": ["Access, distribution, and core", "Edge, DMZ, and cloud only", "Physical, data link, and network", "Tier 1, Tier 2, and Tier 3 SOC roles"], "a": 0, "w": "Each layer of the campus design has its own job. Access connects end devices, distribution aggregates them, and the core moves traffic quickly.", "id": "4-061"}, {"t": "4", "q": "Which firewall type filters at OSI Layers 3, 4, 5, and 7 and does most filtering in software?", "c": ["An application gateway, also called a proxy firewall", "A packet-filtering firewall that looks only at basic header fields", "A hub", "A Layer 2 switch with no ACLs"], "a": 0, "w": "An application gateway understands more than a simple packet filter. Next-generation firewalls go further than stateful firewalls by adding intrusion prevention and application control.", "id": "4-062"}, {"t": "4", "q": "Which statement about IDS and IPS matches the module?", "c": ["An IDS does not stop the trigger packet; an IPS can stop it, but sensor problems can affect the network", "An IDS always drops the attack and an IPS only sends email", "Both devices have no effect if they fail", "An IPS cannot cause latency"], "a": 0, "w": "IDS advantages include no impact on latency and no impact if the sensor fails. The tradeoff is that it cannot stop the packet that triggered the alert. An IPS can stop that packet.", "id": "4-063"}, {"t": "4", "q": "Host-based IPS (HIPS) is what?", "c": ["Software installed on a host to monitor and analyze suspicious activity", "A router feature that only routes BGP", "A wireless site survey", "A public certificate authority"], "a": 0, "w": "The two primary kinds of IPS are host-based and network-based. HIPS protects that specific host, including the operating system and applications.", "id": "4-064"}, {"t": "4", "q": "NetFlow and port mirroring are used for what?", "c": ["NetFlow reports statistics about traffic through a Cisco router or multilayer switch; port mirroring copies frames out a port where a monitor is attached", "NetFlow assigns IP addresses and port mirroring encrypts email", "Both features replace the need for NTP", "Port mirroring blocks every redundant switch link"], "a": 0, "w": "NetFlow is about flow statistics. Port mirroring, including SPAN, duplicates traffic so a monitoring tool can see it.", "id": "4-065"}, {"t": "4", "q": "Why do network devices use NTP?", "c": ["So system clocks match and log timestamps are consistent", "So MAC addresses stay unique", "So DHCP can encrypt leases", "So STP elects a root bridge"], "a": 0, "w": "Syslog servers collect device messages. Those messages are only useful for an investigation if every device stamps them with the same time.", "id": "4-066"}, {"t": "4", "q": "AAA typically talks to a central server with which protocols?", "c": ["TACACS+ or RADIUS", "SMB or FTP", "ARP or ICMP", "STP or CSMA/CA"], "a": 0, "w": "AAA is authentication, authorization, and accounting. The course uses TACACS+ or RADIUS for the central server. A VPN is a private path built across a public network.", "id": "4-067"}, {"t": "5", "q": "Which four choices are the common ways the module says risk can be managed?", "c": ["Accept, avoid, reduce, or transfer the risk", "Ignore, publish, encrypt, or delete the asset", "Detect, delay, deny, and destroy", "Patch, scan, log, and reboot only"], "a": 0, "w": "Risk management protects assets. The four approaches in the module are risk acceptance, avoidance, reduction, and transfer.", "id": "5-068"}, {"t": "5", "q": "How does the course distinguish white hat, gray hat, and black hat hackers?", "c": ["White hats use skills for legal and ethical work, gray hats do unethical things but not for personal gain, and black hats break the law for gain or malice", "White hats are criminals, gray hats work for governments, and black hats are beginners", "All three terms mean script kiddie", "Gray hats only attack their own lab and black hats only write patches"], "a": 0, "w": "The module uses these three labels for threat actors. White hat work is ethical and legal. Black hat work is criminal.", "id": "5-069"}, {"t": "5", "q": "An indicator of compromise (IOC) is what?", "c": ["Evidence that an attack happened, such as a malware file trait, an attacker IP address, a filename, or a change on an end system", "A firewall that has not been configured", "A user's job title", "The public name of a software vendor"], "a": 0, "w": "Each attack has identifiable attributes. IOCs help analysts understand what happened and build defenses. Sharing them can prevent later attacks.", "id": "5-070"}, {"t": "5", "q": "Which statement about viruses, worms, and Trojan horses matches the course?", "c": ["A virus inserts itself into another program, a worm can spread on its own without a host program, and a Trojan looks legitimate but is malicious", "A worm must be attached to a host program and a virus spreads with no user file at all", "A Trojan always announces itself before it runs", "All three are the same type of hardware failure"], "a": 0, "w": "Viruses often travel by USB, discs, network shares, and email. Worms exploit vulnerabilities and spread across the network by themselves. Trojans are often hidden in things such as online games.", "id": "5-071"}, {"t": "5", "q": "The Code Red worm and SQL Slammer are examples of what lesson?", "c": ["Worms can spread extremely fast, and an unpatched flaw can be enough for a worm such as SQL Slammer to take over servers", "Both were Trojan horses hidden in games", "Both attacks required a person to open a file on every server", "Patching has no effect on worm outbreaks"], "a": 0, "w": "Code Red grew from 658 servers to more than 300,000 in 19 hours. SQL Slammer exploited a buffer overflow in Microsoft SQL Server and doubled about every 8.5 seconds. A patch had been available for months.", "id": "5-072"}, {"t": "5", "q": "The three major categories of network attack in the common-threats module are what?", "c": ["Reconnaissance, access, and denial of service", "Encryption, hashing, and signing", "Collection, examination, and reporting", "Accept, avoid, and transfer"], "a": 0, "w": "Reconnaissance comes before an access attack or a DoS attack. Access attacks exploit known weaknesses in services such as authentication, FTP, and the web. DoS interrupts a service.", "id": "5-073"}, {"t": "5", "q": "How is a DDoS attack different from a DoS attack, and what is Mirai?", "c": ["A DDoS attack comes from many coordinated sources; Mirai is malware that targets IoT devices left on default logins", "A DDoS attack comes from one laptop; Mirai is a VPN protocol", "They are identical, and Mirai is a hash algorithm", "DDoS only steals files and never interrupts service"], "a": 0, "w": "The intent is the same as DoS, but the volume is higher because many systems attack together. Mirai conscripts IoT devices that still use factory credentials.", "id": "5-074"}, {"t": "5", "q": "The goal of a buffer overflow used as a DoS attack is what?", "c": ["Find a memory-handling flaw on a server and exploit it", "Guess a wireless password with a word list", "Send a forged ARP reply", "Change the NTP time by one second"], "a": 0, "w": "The attacker looks for a flaw in how the server handles memory, then uses that flaw to disrupt the service.", "id": "5-075"}, {"t": "5", "q": "Which pair of methods can copy traffic to a monitoring device?", "c": ["A network tap, and traffic mirroring such as SPAN", "DHCP relay and NAT overload", "STP root election and CSMA/CA", "POP3 and IMAP"], "a": 0, "w": "Monitoring needs a copy of the traffic. A tap sits on the link. SPAN, or another port-mirroring feature, copies frames to a monitor port.", "id": "5-076"}, {"t": "5", "q": "Which tools does the monitoring module name for capturing or analyzing security events?", "c": ["Wireshark, tcpdump, NetFlow, and a SIEM", "Only Microsoft Paint and a spreadsheet", "lusrmgr and the registry editor", "A packet filter that cannot capture traffic"], "a": 0, "w": "Protocol analyzers capture packets. NetFlow summarizes flows. A SIEM provides real-time reporting and longer-term analysis of security events.", "id": "5-077"}, {"t": "5", "q": "Which attacks does the course list as TCP-related?", "c": ["TCP port scans, TCP SYN floods, TCP reset attacks, and TCP session hijacking", "Only DNS cache poisoning", "WPA handshake cracks and evil twins", "Registry hive deletion"], "a": 0, "w": "IP-related problems in the module include ICMP attacks, DoS, DDoS, address spoofing, man-in-the-middle, and session hijacking. TCP has its own list: scans, SYN floods, resets, and session hijacking.", "id": "5-078"}, {"t": "5", "q": "Why do attackers like UDP for simple request-and-reply protocols?", "c": ["The UDP datagram is much smaller than a TCP segment", "UDP always retransmits lost data", "UDP requires a three-way handshake", "UDP cannot be used by DNS or DHCP"], "a": 0, "w": "Less overhead makes UDP attractive for DNS, DHCP, SNMP, and similar quick exchanges. That same simplicity is also useful to attackers.", "id": "5-079"}, {"t": "5", "q": "A gratuitous ARP is dangerous because it can do what?", "c": ["Let an attacker poison ARP caches and redirect traffic in a man-in-the-middle attack", "Renew a DHCP lease safely", "Sign a digital certificate", "Enable STP on a router"], "a": 0, "w": "Any client can send an unsolicited ARP reply. If devices accept it, their cache maps a victim IP address to the attacker's MAC address.", "id": "5-080"}, {"t": "5", "q": "Which DNS abuse matches the description?", "c": ["Cache poisoning gives an open resolver false records; amplification and reflection use DNS to create a DoS; fast flux rapidly changes a malicious server's IP address", "All three terms mean a user typed a URL incorrectly", "Fast flux is a kind of STP, and cache poisoning is a firewall feature", "Amplification only happens when NTP is disabled"], "a": 0, "w": "Open resolvers answer queries for anyone, so they can be fed false records or used to reflect large responses. Fast flux rotates attacker addresses. DNS tunneling has to be caught by inspecting DNS traffic, not just allowing the protocol.", "id": "5-081"}, {"t": "5", "q": "A rogue DHCP server is a problem because it can do what?", "c": ["Hand legitimate clients false IP settings, which is a DHCP spoofing attack", "Issue public web certificates", "Encrypt the SYSLOG store with AES", "Force every switch into kernel mode"], "a": 0, "w": "Clients trust the first DHCP offer they accept. A rogue server can point them at a malicious gateway or DNS server.", "id": "5-082"}, {"t": "5", "q": "A drive-by download and cross-site scripting (XSS) work how?", "c": ["A drive-by sends the user from a compromised page to a site that hosts malware; XSS makes the browser run a malicious script and can expose data on the host", "Both attacks require a USB drive and never use the browser", "XSS encrypts the server hard disk and a drive-by is a routing protocol", "Neither attack involves a web page"], "a": 0, "w": "Both are web-application attacks. The module also points to the OWASP Top 10 as a list organizations use when building safer web applications.", "id": "5-083"}, {"t": "6", "q": "Defense starts with identifying what, and what does the course call the greatest asset?", "c": ["Assets, vulnerabilities, and threats; data is the greatest asset", "Only the firewall vendor; the greatest asset is the SOC furniture", "MAC addresses, ports, and cables; the greatest asset is a hub", "Job titles, salaries, and badges; the greatest asset is the lobby"], "a": 0, "w": "Assets include servers, infrastructure, end devices, and especially data. A vulnerability is a weakness. A threat is a potential danger to an asset. Defense in depth is the approach used to protect them.", "id": "6-084"}, {"t": "6", "q": "A security policy and a BYOD policy exist to do what?", "c": ["Tell people the requirements for protecting technology and information, and set the rules for using personal mobile devices on company systems", "Replace all technical controls", "List every packet the firewall dropped yesterday", "Choose the office paint color"], "a": 0, "w": "Business policies set expected behavior. Security policies state how technology and information must be protected. BYOD covers employee-owned devices that reach company systems.", "id": "6-085"}, {"t": "6", "q": "The CIA triad and the zero-trust principle are what?", "c": ["Confidentiality, integrity, and availability; never trust, always verify", "Control, inspect, and allow; trust the internal network", "Collect, identify, and archive; always trust internal users", "Encrypt, hash, and sign; trust every device after the first login"], "a": 0, "w": "CIA is the core of information security. Zero trust treats every access decision as a perimeter. Its pillars are workforce, workloads, and workplace.", "id": "6-086"}, {"t": "6", "q": "Discretionary, mandatory, and role-based access control differ how?", "c": ["DAC lets the owner decide, MAC uses centrally enforced labels, and role-based access gives rights according to a job role", "All three let every user choose their own rights", "MAC is the same thing as a MAC address", "Role-based access control means the router ignores the user"], "a": 0, "w": "The module also lists attribute-based, rule-based, and time-based access control. The network security policy should say who may connect and what they may do.", "id": "6-087"}, {"t": "6", "q": "Why does the course prefer centralized AAA over local AAA?", "c": ["It scales and is easier to manage, and it can also collect accounting", "It stores every password on each switch with no server", "It removes the need for authentication", "It works only for one router"], "a": 0, "w": "Local AAA keeps accounts on the device. Centralized AAA uses a server, which is the preferred design, and accounting records how resources were used.", "id": "6-088"}, {"t": "6", "q": "Which comparison of TACACS+ and RADIUS matches the module?", "c": ["TACACS+ uses TCP port 49 and encrypts the whole packet body; RADIUS uses UDP and encrypts only the password", "Both use TCP port 49 and encrypt nothing", "RADIUS separates authentication, authorization, and accounting more cleanly than TACACS+", "TACACS+ is an open standard and RADIUS is mostly Cisco-only"], "a": 0, "w": "TACACS+ separates authentication, authorization, and accounting and can authorize router commands per user or group. RADIUS combines authentication and authorization. RADIUS is the open standard; TACACS+ is mostly Cisco-supported.", "id": "6-089"}, {"t": "6", "q": "Common Vulnerabilities and Exposures (CVE) is what?", "c": ["A catalog of known security threats created and maintained by the MITRE Corporation with U.S. government sponsorship", "A Cisco routing protocol", "A Linux file permission", "A type of firewall"], "a": 0, "w": "A CVE identifier is a standard name for a vulnerability so different tools and reports mean the same flaw. Threat intelligence feeds use these identifiers.", "id": "6-090"}, {"t": "6", "q": "STIX, TAXII, and CybOX are what?", "c": ["Standards for sharing threat intelligence", "Windows registry hives", "Wireless authentication steps", "Grades of Ethernet cable"], "a": 0, "w": "The module names these three as common threat-intelligence sharing standards. They give organizations a structured way to exchange indicators and related information.", "id": "6-091"}, {"t": "6", "q": "Cisco Talos and the U.S. DHS Automated Indicator Sharing service are examples of what?", "c": ["Threat intelligence sources; AIS is a free service for real-time exchange of indicators between the federal government and the private sector", "Endpoint antivirus products that replace patching", "Routing protocols", "Physical access badges"], "a": 0, "w": "The course also names sources such as SANS, MITRE, and FIRST. Talos is described as one of the largest commercial threat-intelligence teams.", "id": "6-092"}, {"t": "7", "q": "The four elements of secure communications in the cryptography module are what?", "c": ["Data integrity, origin authentication, data confidentiality, and data non-repudiation", "Speed, cost, color, and brand", "NAT, PAT, DHCP, and DNS", "Accept, avoid, reduce, and transfer"], "a": 0, "w": "Integrity means the data was not changed. Origin authentication identifies the sender. Confidentiality keeps the data secret. Non-repudiation means the sender cannot convincingly deny the action.", "id": "7-093"}, {"t": "7", "q": "A cryptographic hash does what?", "c": ["Turns a variable-length message into a fixed-length value, and any change in the message changes the hash", "Encrypts the message with a shared secret so it can be decrypted to the original", "Hides the sender's private key inside the file", "Makes two different messages produce the same hash on purpose"], "a": 0, "w": "The hash is a condensed representation of the message. It is not feasible to find two different messages with the same hash, and you cannot rebuild the original message from the hash alone.", "id": "7-094"}, {"t": "7", "q": "Which hash lengths match the course?", "c": ["MD5 produces 128 bits and SHA-1 produces 160 bits; SHA-2 includes SHA-256, SHA-384, and SHA-512", "MD5 produces 256 bits and SHA-1 produces 128 bits", "SHA-1 is the recommended next-generation hash", "MD5 and SHA-1 are the same algorithm"], "a": 0, "w": "MD5 is called a legacy algorithm. SHA-1 is similar but slower and makes a 160-bit result. The course says SHA-3, the next generation, should be used whenever possible.", "id": "7-095"}, {"t": "7", "q": "Why is a hash by itself not proof of who sent the data?", "c": ["Anyone who has the data and the hash algorithm can compute the same hash; there is no sender identity in that process", "A hash can be decrypted to reveal the sender's password", "Hashes only work on files smaller than 128 bytes", "A matching hash proves the sender's private key was used"], "a": 0, "w": "A hash can show that data changed by accident. It does not, by itself, stop someone from changing the data and computing a new hash. A digital signature or similar method is needed to tie the hash to a sender.", "id": "7-096"}, {"t": "7", "q": "Which algorithms are symmetric, and what must both sides already know?", "c": ["DES, 3DES, and AES; both sides know the same pre-shared key", "RSA and Diffie-Hellman; neither side has a key", "MD5 and SHA-1; both sides share a public certificate", "RADIUS and TACACS+; both sides share a MAC address"], "a": 0, "w": "Symmetric encryption uses one shared key for both directions of the secret. Asymmetric encryption uses a different key to undo the operation than the key that performed it.", "id": "7-097"}, {"t": "7", "q": "Which formula matches the course for confidentiality with a public-key algorithm?", "c": ["Encrypt with the public key and decrypt with the private key", "Encrypt with the private key and decrypt with the public key", "Encrypt and decrypt with the same pre-shared key", "Hash with MD5 and send the hash instead of the message"], "a": 0, "w": "The course writes it as public key (encrypt) + private key (decrypt) = confidentiality. The reverse, private key then public key, is the authentication pattern.", "id": "7-098"}, {"t": "7", "q": "Diffie-Hellman lets two computers do what?", "c": ["Generate the same shared secret even though they have not communicated before", "Store a certificate in the BIOS", "Replace a password with a 128-bit MD5 hash of the username", "Translate private IPv4 addresses"], "a": 0, "w": "Diffie-Hellman is an asymmetric method for agreeing on a shared secret. It is a key-agreement method, not the same thing as RSA encryption of a message.", "id": "7-099"}, {"t": "7", "q": "A digital signature is used to provide which services?", "c": ["Authenticity, integrity, and non-repudiation", "Only confidentiality of a large file", "Load balancing and NAT", "Port mirroring"], "a": 0, "w": "Digital signatures are used in code signing and in digital certificates. PKI is the set of specifications, systems, and tools that create, manage, distribute, use, store, and revoke those certificates.", "id": "7-100"}, {"t": "7", "q": "Which products are examples of host-based firewalls in the endpoint module?", "c": ["Windows Defender Firewall, iptables, nftables, and TCP Wrappers", "Only a core router and a WAN link", "Snort, Zeek, and Kibana", "STIX, TAXII, and CybOX"], "a": 0, "w": "A host firewall can use profiles to control packets entering and leaving that computer. Endpoint security covers the hosts themselves, separate from the network infrastructure.", "id": "7-101"}, {"t": "7", "q": "An application blacklist and an application whitelist differ how?", "c": ["A blacklist names programs that may not run; a whitelist names programs that are allowed to run", "They are the same list", "A whitelist names malware signatures and a blacklist names users", "A blacklist allows everything except what a router ACL blocks by IP address"], "a": 0, "w": "Both are endpoint controls on which programs can execute. The attack surface is the total set of vulnerabilities an attacker can reach on that system.", "id": "7-102"}, {"t": "7", "q": "A CVSS score of 9.4 is which rating, and which scores does the module say should be addressed?", "c": ["Critical; anything above 3.9 should be addressed", "Low; only a score of 10 must be addressed", "Medium; scores under 4.0 are critical", "None; CVSS scores are not numeric"], "a": 0, "w": "The ranges are None 0, Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9, and Critical 9.0–10.0. Temporal and environmental metrics adjust the base score.", "id": "7-103"}, {"t": "7", "q": "CVSS is described as what kind of system?", "c": ["A vendor-neutral open framework that scores a vulnerability from several metrics", "A Cisco-only log format", "A replacement for PKI", "A list of banned applications"], "a": 0, "w": "The calculator walks through metric groups and produces a number and a severity rating. Base metrics include attack vector, attack complexity, privileges required, user interaction, and scope.", "id": "7-104"}, {"t": "7", "q": "An information security management system (ISMS) is used with which well-known sources of risk-management standards?", "c": ["ISO standards and NIST, including the NIST Cybersecurity Framework", "Only the OSI model", "POP3 and IMAP", "The Ethernet FCS field"], "a": 0, "w": "An ISMS is how an organization identifies, analyzes, and treats information-security risks. The course says the NIST Cybersecurity Framework is similar in purpose to the ISO/IEC 27000 standards.", "id": "7-105"}, {"t": "8", "q": "Why is NTP required for useful syslog monitoring?", "c": ["Devices must share one time source so timestamps from many logs can be compared", "NTP encrypts the syslog message", "Syslog cannot be sent until a DHCP lease expires", "NTP replaces the need to store logs"], "a": 0, "w": "Syslog sends log entries to a central server, which makes monitoring practical. Because those entries come from many devices, inconsistent clocks make the timeline useless. The central syslog server can itself be a target.", "id": "8-106"}, {"t": "8", "q": "How do attackers abuse DNS, according to the protocols module?", "c": ["They hide other protocols inside DNS and use DNS queries for command-and-control or data theft", "They can only use DNS to check the weather", "DNS cannot carry anything except a website name typed by a person", "DNS queries are always blocked by HTTPS"], "a": 0, "w": "Malware uses DNS because the traffic looks ordinary. Some malware reaches command-and-control servers and exfiltrates data inside DNS queries.", "id": "8-107"}, {"t": "8", "q": "What is the HTTP attack called iFrame injection, and what does the course recommend for confidential web data?", "c": ["A malicious inline frame is injected into a page; confidential data should use HTTPS, which encrypts HTTP with SSL", "iFrame injection is a routing loop; HTTP is already encrypted", "HTTPS removes encryption so analysts can read passwords", "SSL replaces the need for a web server"], "a": 0, "w": "The module's wording is that HTTPS adds encryption to HTTP using Secure Socket Layer (SSL), so the HTTP data is not readable on the path. Encrypted traffic is also harder for an analyst to inspect.", "id": "8-108"}, {"t": "8", "q": "SMTP, POP3, and IMAP concern an analyst because they can be used to do what?", "c": ["Spread malware, steal data, or give malware a command-and-control channel", "Synchronize router clocks", "Elect a spanning-tree root", "Translate private IP addresses"], "a": 0, "w": "Email protocols are normal business traffic, so attackers hide in them. IMAP and POP3 download mail; SMTP sends it.", "id": "8-109"}, {"t": "8", "q": "ICMP is useful to an attacker for which purposes named in the module?", "c": ["Mapping hosts and the network, guessing operating systems, launching some DoS attacks, and carrying stolen data", "Only for printing a routing table on the local host", "Issuing digital certificates", "Replacing SSH"], "a": 0, "w": "ICMP is a diagnostic protocol, so networks often allow it. That makes it useful for reconnaissance, denial of service, and exfiltration.", "id": "8-110"}, {"t": "8", "q": "Why do NAT and PAT make security monitoring harder?", "c": ["Many inside hosts can share one public address, and NetFlow records are one-way and are identified by the addresses and ports they contain", "NAT removes all logs from the firewall", "PAT disables packet capture", "NAT forces every flow to use TCP port 49"], "a": 0, "w": "An outside address may not tell you which inside host was talking. Because a NetFlow record is unidirectional and keyed by addresses and ports, the analyst has to account for the translation.", "id": "8-111"}, {"t": "8", "q": "What is Tor in this module?", "c": ["A peer-to-peer network whose hosts act as routers so a user can browse anonymously", "A Cisco email filter", "A Windows registry hive", "A hash algorithm that replaces SHA-2"], "a": 0, "w": "In peer-to-peer networking a host can be both client and server. The course lists file sharing, processor sharing, and instant messaging as P2P uses. Tor is the anonymous-routing example.", "id": "8-112"}, {"t": "8", "q": "Alert data, session data, and full packet capture differ how?", "c": ["Alerts come from an IDS or IPS when traffic matches a rule or known exploit; session data includes the five-tuple and transfer details; a full capture contains the actual content", "All three are the same syslog line", "Full packet capture stores only the IP addresses", "Session data includes the email text and alerts include nothing else"], "a": 0, "w": "The five-tuple is source and destination IP, source and destination port, and the protocol number. Session records also include an identifier, how much data moved, and how long the session lasted.", "id": "8-113"}, {"t": "8", "q": "In Security Onion, which tool generates the IDS alerts that Sguil, Squert, and Kibana make searchable?", "c": ["Snort", "The Windows registry", "NTP", "A spreadsheet"], "a": 0, "w": "Security Onion is the NSM suite used in the course. Snort raises the alerts. Sguil, Squert, and Kibana are how an analyst reads and searches them.", "id": "8-114"}, {"t": "8", "q": "A SIEM is the combination of which two kinds of tools?", "c": ["Security event management (SEM) and security information management (SIM)", "SMTP and IMAP", "STP and CSMA/CA", "MD5 and SHA-1"], "a": 0, "w": "Together they collect, normalize, correlate, aggregate, and report on logs, and they support compliance reporting. That is the broad enterprise view the module describes.", "id": "8-115"}, {"t": "8", "q": "What does tcpdump do?", "c": ["It is a command-line packet analyzer that can show captures live or write them to a file", "It assigns DHCP addresses", "It is a graphical registry editor", "It revokes digital certificates"], "a": 0, "w": "tcpdump is the command-line capture tool named alongside the discussion of network security data. Wireshark is the graphical analyzer named in the monitoring material.", "id": "8-116"}, {"t": "8", "q": "Which appliance pair matches the later module's names?", "c": ["Cisco Email Security Appliance (ESA) and Cisco Web Security Appliance (WSA)", "ESA filters the network time and WSA is a routing protocol", "Both names refer to the same wireless controller", "WSA is a Linux log file and ESA is a registry hive"], "a": 0, "w": "ESA and WSA add content filtering for mail and web traffic. A proxy is an intermediary for clients. A next-generation firewall looks past IP addresses and Layer 4 ports into the application.", "id": "8-117"}, {"t": "9", "q": "Security Onion provides which three core functions for an analyst?", "c": ["Full packet capture and related data, network and host intrusion detection, and alert analysis tools", "Only office email, payroll, and printing", "Routing, switching, and wireless site surveys", "Certificate enrollment, key escrow, and a token shop"], "a": 0, "w": "Security Onion is an open-source NSM suite that runs on Ubuntu. It pulls packet data and IDS logs into one platform.", "id": "9-118"}, {"t": "9", "q": "Which Security Onion tool is the usual starting point for investigating an alert?", "c": ["Sguil", "The BIOS setup screen", "lusrmgr.msc", "A DHCP server"], "a": 0, "w": "Sguil is the console where an investigation starts, and the analyst can pivot from there into other tools. Kibana is the interactive dashboard for Elasticsearch data.", "id": "9-119"}, {"t": "9", "q": "Zeek, formerly called Bro, is what kind of tool?", "c": ["A network traffic analyzer and behavior-based network intrusion detection system", "A symmetric encryption algorithm", "A Windows-only registry cleaner", "A certificate authority"], "a": 0, "w": "The course lists Snort, Zeek, and Suricata as NIDS tools. Zeek inspects traffic on a segment and supports deeper analysis than a single alert line. Wireshark is also integrated for packet inspection.", "id": "9-120"}, {"t": "9", "q": "A true positive and a false positive are what?", "c": ["A true positive is an alert that really is an incident; a false positive is an alert for activity that is not an incident", "Both terms mean the sensor missed an attack", "A true positive means no alert and no incident", "A false positive is an attack that nobody noticed"], "a": 0, "w": "If no alert was produced, the case is a true negative when the activity is harmless, or a false negative when an incident happened and was missed.", "id": "9-121"}, {"t": "9", "q": "Deterministic analysis and probabilistic analysis differ how?", "c": ["Deterministic analysis uses what is known about a vulnerability; probabilistic analysis estimates the chance that the next step of an exploit will succeed", "They are two names for the same CVSS number", "Deterministic analysis is a guess and probabilistic analysis is a packet capture", "Both methods ignore the alert"], "a": 0, "w": "Deterministic work stays with known facts about the flaw. Probabilistic work asks how likely it is that a completed step leads to the next step.", "id": "9-122"}, {"t": "9", "q": "ELK, or the Elastic Stack, is made of what?", "c": ["Elasticsearch, Logstash, and Kibana", "Encryption, LDAP, and Kerberos", "Endpoint, LAN, and kernel", "ESA, WSA, and AMP only"], "a": 0, "w": "The course also names Beats, ElastAlert, and Curator as related pieces. The stack is the common platform that brings NSM data together.", "id": "9-123"}, {"t": "9", "q": "Before NSM tools analyze network data, the data should be what?", "c": ["Reduced to what is relevant and normalized so the same kinds of data share a consistent format", "Stored only on the laptop that captured them, with no conversion", "Encrypted so the analyst cannot read them", "Deleted if they contain an IP address"], "a": 0, "w": "Reduction keeps the system from drowning in noise. Normalization means a timestamp, an address, or another field looks the same no matter which device produced it.", "id": "9-124"}, {"t": "9", "q": "The four steps of the digital forensic process in the module are what?", "c": ["Collection, examination, analysis, and reporting", "Reconnaissance, weaponization, delivery, and exploitation", "Accept, avoid, reduce, and transfer", "Discover, offer, request, and acknowledge"], "a": 0, "w": "Digital forensics recovers and investigates information on digital devices as it relates to criminal activity. Indicators of compromise are the evidence that an incident occurred.", "id": "9-125"}, {"t": "9", "q": "In legal proceedings, the course classifies evidence as what?", "c": ["Direct, indirect, best evidence, and corroborating evidence", "True positive, false positive, true negative, and false negative", "Public, private, loopback, and multicast", "Read, write, execute, and root"], "a": 0, "w": "Those four labels are the legal categories used in the forensics module. They are not the same thing as alert classifications.", "id": "9-126"}, {"t": "9", "q": "Threat attribution means what?", "c": ["Determining the person, organization, or nation responsible for a successful intrusion", "Assigning a CVSS score", "Choosing a default gateway", "Mirroring a switch port"], "a": 0, "w": "An evidence-based investigation correlates the tactics, techniques, and procedures used in the incident with other known activity. MITRE ATT&CK is the framework the course cites for describing those TTPs.", "id": "9-127"}, {"t": "9", "q": "What is the order of the Cyber Kill Chain?", "c": ["Reconnaissance, weaponization, delivery, exploitation, installation, command and control, actions on objectives", "Preparation, detection, containment, post-incident", "Collection, examination, analysis, reporting", "SYN, SYN/ACK, ACK, FIN, RST"], "a": 0, "w": "Lockheed Martin's Cyber Kill Chain, as taught here, is the intrusion sequence from recon through the attacker's objective. Stopping the chain early can keep the later steps from happening.", "id": "9-128"}, {"t": "9", "q": "The four core features of an intrusion in the Diamond Model are what?", "c": ["Adversary, capability, infrastructure, and victim", "Alert, packet, flow, and log", "Public key, private key, hash, and certificate", "Access, distribution, core, and WAN"], "a": 0, "w": "The Diamond Model describes one intrusion event with those four features. Analysts pivot from one corner to another, for example from malware to its command-and-control domains and then to other possible victims.", "id": "9-129"}, {"t": "9", "q": "NIST Special Publication 800-61 lists which incident-response life cycle?", "c": ["Preparation; detection and analysis; containment, eradication, and recovery; post-incident activity", "Reconnaissance, weaponization, delivery, and exploitation only", "Accept, avoid, reduce, and transfer", "Discover, authenticate, associate, and encrypt"], "a": 0, "w": "Preparation trains the CSIRT. Detection and analysis validates the incident. Containment, eradication, and recovery stops the damage and restores systems. Post-incident activity documents what happened and what should change.", "id": "9-130"}]</script>
+<script id="topics" type="application/json">[{"id": "1", "name": "Threat Actors and Defenders", "range": "Modules 1–2", "file": "Threat Actors and Defenders"}, {"id": "2", "name": "Operating System Overview", "range": "Modules 3–4", "file": "Windows and Linux"}, {"id": "3", "name": "Network Fundamentals", "range": "Modules 5–10", "file": "Protocols, IP, transport, services"}, {"id": "4", "name": "Network Infrastructure Security", "range": "Modules 11–12", "file": "Devices, firewalls, monitoring services"}, {"id": "5", "name": "Threats and Attacks", "range": "Modules 13–17", "file": "Malware, attacks, monitoring"}, {"id": "6", "name": "Network Defense", "range": "Modules 18–20", "file": "Defense, access control, intelligence"}, {"id": "7", "name": "Cryptography and Endpoint Protection", "range": "Modules 21–23", "file": "PKI, endpoints, CVSS"}, {"id": "8", "name": "Protocols and Log Files", "range": "Modules 24–25", "file": "Monitoring data and logs"}, {"id": "9", "name": "Analyzing Security Data", "range": "Modules 26–28", "file": "Alerts, forensics, response"}]</script>
+<script>
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const TOPICS = JSON.parse(document.getElementById("topics").textContent);
+const STORE_KEY = "cyberops-final-review-v1";
+const app = document.getElementById("app");
+const LETTERS = ["A", "B", "C", "D"];
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { missed: [] }; }
+  catch (e) { return { missed: [] }; }
+}
+function saveStore(s) { localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
+
+let session = null;
+
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function topicById(id) { return TOPICS.find(t => t.id === id); }
+function countTopic(id) { return BANK.filter(q => q.t === id).length; }
+
+function prepare(q) {
+  const choices = shuffle(q.c.map((text, i) => ({ text: text, correct: i === q.a })));
+  return { id: q.id, topic: q.t, prompt: q.q, why: q.w, choices: choices, pick: null };
+}
+
+function start(opts) {
+  let pool = BANK.slice();
+  if (opts.topic) pool = pool.filter(q => q.t === opts.topic);
+  if (opts.onlyMissed) {
+    const missed = new Set(loadStore().missed);
+    pool = pool.filter(q => missed.has(q.id));
+  }
+  pool = shuffle(pool);
+  if (opts.count && opts.count < pool.length) pool = pool.slice(0, opts.count);
+  session = {
+    mode: opts.mode,
+    title: opts.title,
+    items: pool.map(prepare),
+    index: 0,
+    finished: false
+  };
+  render();
+  window.scrollTo(0, 0);
+}
+
+function recordOne(item) {
+  const store = loadStore();
+  const missed = new Set(store.missed);
+  const picked = item.choices[item.pick];
+  const ok = !!(picked && picked.correct);
+  if (ok) missed.delete(item.id);
+  else missed.add(item.id);
+  store.missed = Array.from(missed);
+  saveStore(store);
+  return ok;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function home() {
+  session = null;
+  document.body.classList.remove("in-quiz");
+  const missed = loadStore().missed.length;
+  const cards = TOPICS.map(t => {
+    const n = countTopic(t.id);
+    return `<button class="topic" data-topic="${t.id}">
+      <span class="count">${n}</span>
+      <b>${escapeHtml(t.name)}</b>
+      <small>${escapeHtml(t.range)} · ${escapeHtml(t.file)}</small>
+    </button>`;
+  }).join("");
+  app.innerHTML = `
+    <div class="actions">
+      <button class="action primary" id="practice">
+        <strong>Mixed practice · 20</strong>
+        <span>Random questions. The correct answer appears as soon as you check.</span>
+      </button>
+      <button class="action" id="exam">
+        <strong>Practice exam · 40</strong>
+        <span>Answer the set first. The answer key opens when you finish.</span>
+      </button>
+      <button class="action" id="quick">
+        <strong>Quick drill · 10</strong>
+        <span>A short round you can finish on a phone.</span>
+      </button>
+      <button class="action" id="missed" ${missed ? "" : "disabled"}>
+        <strong>Review missed · ${missed}</strong>
+        <span>Only questions you previously got wrong on this device.</span>
+      </button>
+    </div>
+    <h2>Study by PDF</h2>
+    <div class="grid">${cards}</div>
+    <p class="note">Progress for missed questions is saved in this browser only. Use Check on each question in practice mode. On a phone, send this HTML file to yourself and open it in Chrome or Safari. No internet is required after the file is on the device.</p>
+  `;
+  document.getElementById("practice").onclick = () => start({ mode: "study", count: 20, title: "Mixed practice" });
+  document.getElementById("exam").onclick = () => start({ mode: "exam", count: 40, title: "Practice exam" });
+  document.getElementById("quick").onclick = () => start({ mode: "study", count: 10, title: "Quick drill" });
+  const missedBtn = document.getElementById("missed");
+  if (missed) missedBtn.onclick = () => start({ mode: "study", onlyMissed: true, title: "Missed questions" });
+  app.querySelectorAll("[data-topic]").forEach(btn => {
+    btn.onclick = () => {
+      const t = topicById(btn.dataset.topic);
+      start({ mode: "study", topic: t.id, title: t.name });
+    };
+  });
+}
+
+function renderQuestion() {
+  const item = session.items[session.index];
+  const total = session.items.length;
+  const topic = topicById(item.topic);
+  const answered = session.items.filter(it => it.pick !== null && (session.mode === "exam" || it.revealed)).length;
+  const correctSoFar = session.items.filter(it => it.revealed && it.choices[it.pick] && it.choices[it.pick].correct).length;
+  const pct = Math.round((session.index / total) * 100);
+  const letters = item.choices.map((choice, i) => {
+    let cls = "choice";
+    if (item.pick === i) cls += " selected";
+    if (item.revealed && choice.correct) cls += " good";
+    if (item.revealed && item.pick === i && !choice.correct) cls += " bad";
+    return `<button class="${cls}" data-i="${i}" ${item.revealed ? "disabled" : ""}>
+      <span class="letter">${LETTERS[i]}</span>
+      <span>${escapeHtml(choice.text)}</span>
+    </button>`;
+  }).join("");
+
+  let feedback = "";
+  if (item.revealed) {
+    const picked = item.choices[item.pick];
+    const ok = picked && picked.correct;
+    const right = item.choices.find(c => c.correct);
+    feedback = `<div class="why ${ok ? "good" : "bad"}">
+      <strong>${ok ? "Correct" : "Not quite. The correct answer is shown in green."}</strong>
+      ${ok ? "" : `<div><b>Correct:</b> ${escapeHtml(right.text)}</div>`}
+      <div style="margin-top:6px">${escapeHtml(item.why)}</div>
+    </div>`;
+  }
+
+  const last = session.index === total - 1;
+  let primary = "Check answer";
+  if (session.mode === "exam") primary = last ? "Finish exam" : "Next";
+  else if (item.revealed) primary = last ? "See results" : "Next question";
+
+  app.innerHTML = `
+    <div class="sticky">
+      <div class="meta">
+        <span>${escapeHtml(session.title)} · ${escapeHtml(topic.range)}</span>
+        <span>${session.mode === "study" ? correctSoFar + " correct" : "Exam mode"}</span>
+      </div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+    </div>
+    <article class="panel">
+      <div class="meta"><span>Question ${session.index + 1} of ${total}</span><span>${escapeHtml(topic.name)}</span></div>
+      <h2 class="q">${escapeHtml(item.prompt)}</h2>
+      <div class="choices">${letters}</div>
+      ${feedback}
+      <div class="row">
+        <button class="btn" id="primary">${primary}</button>
+        <button class="btn secondary" id="quit">End and score</button>
+      </div>
+    </article>
+  `;
+
+  app.querySelectorAll(".choice").forEach(btn => {
+    btn.onclick = () => {
+      if (item.revealed) return;
+      item.pick = Number(btn.dataset.i);
+      renderQuestion();
+    };
+  });
+  document.getElementById("primary").onclick = onPrimary;
+  document.getElementById("quit").onclick = () => finish(true);
+}
+
+function onPrimary() {
+  const item = session.items[session.index];
+  if (item.pick === null) {
+    const q = document.querySelector(".q");
+    q.style.outline = "2px solid #b42318";
+    setTimeout(() => { if (q) q.style.outline = ""; }, 700);
+    return;
+  }
+  if (session.mode === "exam") {
+    if (session.index === session.items.length - 1) finish(false);
+    else { session.index += 1; renderQuestion(); window.scrollTo(0, 0); }
+    return;
+  }
+  if (!item.revealed) {
+    item.revealed = true;
+    recordOne(item);
+    renderQuestion();
+    return;
+  }
+  if (session.index === session.items.length - 1) finish(false);
+  else { session.index += 1; renderQuestion(); window.scrollTo(0, 0); }
+}
+
+function finish(force) {
+  session.finished = true;
+  document.body.classList.remove("in-quiz");
+  session.items.forEach(item => {
+    if ((session.mode === "exam" || force) && item.pick !== null && !item.revealed) {
+      item.revealed = true;
+      recordOne(item);
+    }
+    item.revealed = true;
+  });
+  const answered = session.items.filter(it => it.pick !== null);
+  const correct = answered.filter(it => it.choices[it.pick].correct);
+  const pct = answered.length ? Math.round((correct.length / answered.length) * 100) : 0;
+  const skipped = session.items.length - answered.length;
+  const wrongFirst = session.items.slice().sort((a, b) => {
+    const ag = a.pick !== null && a.choices[a.pick].correct;
+    const bg = b.pick !== null && b.choices[b.pick].correct;
+    return Number(ag) - Number(bg);
+  });
+  const reviewItems = skipped ? wrongFirst.filter(it => it.pick !== null) : wrongFirst;
+  const blocks = reviewItems.map(item => {
+    const picked = item.pick === null ? null : item.choices[item.pick];
+    const ok = !!(picked && picked.correct);
+    const right = item.choices.find(c => c.correct);
+    const topic = topicById(item.topic);
+    return `<article class="item ${ok ? "good" : "bad"}">
+      <div class="tag ${ok ? "good" : "bad"}">${ok ? "Correct" : (item.pick === null ? "Unanswered" : "Missed")}</div>
+      <div class="note">${escapeHtml(topic.name)}</div>
+      <p><b>${escapeHtml(item.prompt)}</b></p>
+      ${ok ? "" : `<p><b>Your answer:</b> ${picked ? escapeHtml(picked.text) : "No answer selected"}</p>`}
+      <p><b>Correct answer:</b> ${escapeHtml(right.text)}</p>
+      <p>${escapeHtml(item.why)}</p>
+    </article>`;
+  }).join("");
+
+  app.innerHTML = `
+    <article class="panel">
+      <p class="note">${escapeHtml(session.title)}</p>
+      <p class="score">${pct}<small>%</small></p>
+      <p>${correct.length} correct out of ${answered.length} answered.${skipped ? " " + skipped + " not reached, so they were not marked wrong." : ""}</p>
+      <div class="row no-print">
+        <button class="btn" id="again">Retry this set</button>
+        <button class="btn secondary" id="missed-now">Study only the ones I missed</button>
+        <button class="btn secondary" id="home">Back to topics</button>
+      </div>
+    </article>
+    <h2>Answer review</h2>
+    <div class="review">${blocks}</div>
+  `;
+  document.getElementById("home").onclick = home;
+  document.getElementById("again").onclick = () => {
+    const title = session.title;
+    const mode = session.mode;
+    const ids = new Set(session.items.map(it => it.id));
+    const pool = BANK.filter(q => ids.has(q.id));
+    session = { mode, title, items: shuffle(pool).map(prepare), index: 0, finished: false };
+    render();
+  };
+  document.getElementById("missed-now").onclick = () => {
+    const ids = session.items.filter(it => it.pick !== null && !it.choices[it.pick].correct).map(it => it.id);
+    const pool = BANK.filter(q => ids.includes(q.id));
+    if (!pool.length) { home(); return; }
+    session = { mode: "study", title: "Missed from last round", items: shuffle(pool).map(prepare), index: 0, finished: false };
+    render();
+  };
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  document.body.classList.toggle("in-quiz", !!(session && !session.finished));
+  if (!session) home();
+  else renderQuestion();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!session || session.finished) return;
+  const n = ["1","2","3","4"].indexOf(e.key);
+  if (n >= 0) {
+    const item = session.items[session.index];
+    if (!item.revealed && item.choices[n]) { item.pick = n; renderQuestion(); }
+  }
+  if (e.key === "Enter") {
+    const btn = document.getElementById("primary");
+    if (btn) btn.click();
+  }
+});
+
+home();
+</script>
+</body>
+</html>
